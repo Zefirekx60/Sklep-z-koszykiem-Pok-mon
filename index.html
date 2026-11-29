@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darkrai'D - Sklep TCG</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <div class="container-fluid bg-white border-bottom p-3 mb-3">
+        <div class="row align-items-center">
+            <div class="col-sm-8">
+                <h1 class="h4 m-0">Darkrai'D <span class="badge bg-primary">TCG</span></h1>
+            </div>
+            <div class="col-sm-4 text-sm-end mt-2 mt-sm-0">
+                <a href="#koszyk-panel" class="btn btn-primary">Koszyk (<span id="koszyk-licznik">0</span>)</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-3 pb-4">
+
+        <div class="alert alert-primary mb-3" role="alert">
+            Witaj w <strong>Darkrai'D TCG</strong>! Użyj kodu rabatowego <strong>DeltaReign26</strong>, aby dostać 10% rabatu! Darmowa dostawa od 200 zł.
+        </div>
+
+        <div class="bg-white border rounded p-3 mb-3">
+            <span class="me-2">Kategorie:</span>
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-primary btn-sm">Wszystkie</button>
+                <button type="button" class="btn btn-outline-primary btn-sm">Boostery</button>
+                <button type="button" class="btn btn-outline-primary btn-sm">Zestawy</button>
+                <button type="button" class="btn btn-outline-primary btn-sm">Single</button>
+                <button type="button" class="btn btn-outline-primary btn-sm">Eventy / Rejestracje</button>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="row">
+            <div class="col-sm-8 mb-3">
+                <div class="row g-3" id="produkty">
+
+                    <div class="col-6 produkt">
+                        <div class="card h-100">
+                            <img src="pitch.png" class="card-img-top img-fluid" alt="Booster Pitch Black">
+                            <div class="card-body">
+                                <span class="badge bg-primary mb-2">Boostery</span>
+                                <h5 class="card-title h6">Booster Pitch Black</h5>
+                                <p class="card-text small text-secondary">10 kart z dodatku Pitch Black.</p>
+                                <p class="fw-bold mb-2">24,99 zł</p>
+                                <button type="button" class="btn btn-primary btn-sm w-100">Do koszyka</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 produkt">
+                        <div class="card h-100">
+                            <img src="delta.png" class="card-img-top img-fluid" alt="Booster Delta Reign">
+                            <div class="card-body">
+                                <span class="badge bg-primary mb-2">Boostery</span>
+                                <h5 class="card-title h6">Booster Delta Reign</h5>
+                                <p class="card-text small text-secondary">10 losowych kart z dodatku Delta Reign.</p>
+                                <p class="fw-bold mb-2">24,99 zł</p>
+                                <button type="button" class="btn btn-primary btn-sm w-100">Do koszyka</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 produkt">
+                        <div class="card h-100">
+                            <img src="etbDelta.png" class="card-img-top img-fluid" alt="Elite Trainer Box: Delta Reign">
+                            <div class="card-body">
+                                <span class="badge bg-info text-dark mb-2">Zestawy</span>
+                                <h5 class="card-title h6">Elite Trainer Box: Delta Reign</h5>
+                                <p class="card-text small text-secondary">Boostery, koszulki, kości i karta promo.</p>
+                                <p class="fw-bold mb-2">299,99 zł</p>
+                                <button type="button" class="btn btn-primary btn-sm w-100">Do koszyka</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 produkt">
+                        <div class="card h-100">
+                            <img src="boxDelta.png" class="card-img-top img-fluid" alt="Booster Box 36: Delta Reign">
+                            <div class="card-body">
+                                <span class="badge bg-info text-dark mb-2">Zestawy</span>
+                                <h5 class="card-title h6">Booster Box: Delta Reign</h5>
+                                <p class="card-text small text-secondary">Fabryczny display - 36 boosterów.</p>
+                                <p class="fw-bold mb-2">889,99 zł</p>
+                                <button type="button" class="btn btn-primary btn-sm w-100">Do koszyka</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 produkt">
+                        <div class="card h-100">
+                            <img src="mew30sir.png" class="card-img-top img-fluid" alt="Mew ex SIR (30th)">
+                            <div class="card-body">
+                                <span class="badge bg-warning text-dark mb-2">Single</span>
+                                <h5 class="card-title h6">Mew ex SIR (30th)</h5>
+                                <p class="card-text small text-secondary">Special Illustration Rare, edycja z 30th, stan NM.<br><strong>UWAGA!</strong> Ograniczona ilość sztuk, dozwolona maksymalna ilość na osobe: 2 karty, powyżej zamówienie może zostać anulowane!</p>
+                                <p class="fw-bold mb-2">280 zł</p>
+                                <button type="button" class="btn btn-primary btn-sm w-100">Do koszyka</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 produkt">
+                        <div class="card h-100">
+
+                            <div id="karuzelaUpc" class="carousel carousel-dark slide">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item active">
+                                        <img src="upcDark1.png" class="card-img-top img-fluid d-block w-100" alt="Ultra-Premium Collection - Night (przód)">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src="upcDark2.png" class="card-img-top img-fluid d-block w-100" alt="Ultra-Premium Collection - Night (zawartość)">
+                                    </div>
+                                </div>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#karuzelaUpc" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Poprzedni</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#karuzelaUpc" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Następny</span>
+                                </button>
+                            </div>
+
+                            <div class="card-body">
+                                <span class="badge bg-info text-dark mb-2">Zestawy</span>
+                                <span class="badge bg-success mb-2">Nowość</span>
+                                <h5 class="card-title h6">Pokémon TCG: 30th Celebration - Ultra-Premium Collection - Night</h5>
+                                <p class="card-text small text-secondary">Ultra-Premium Collection w wersji Night z 30-lecia pokemon.<br> <strong>UWAGA!</strong> Ograniczona ilość sztuk, dozwolona maksymalna ilość na osobe: 2 zestawy, powyżej zamówienie może zostać anulowane!</p>
+                                <p class="fw-bold mb-2">1499,99 zł</p>
+                                <button type="button" class="btn btn-primary btn-sm w-100">Do koszyka</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 produkt">
+                        <div class="card h-100">
+                            <img src="lcup.png" class="card-img-top img-fluid" alt="League Cup">
+                            <div class="card-body">
+                                <span class="badge bg-success mb-2">Eventy</span>
+                                <h5 class="card-title h6">Zapis na League Cup</h5>
+                                <p class="card-text small text-secondary">Rejestracja na turniej League Cup w dniu 5.12.2026.<br>Ograniczona ilość miejsc!</p>
+                                <p class="fw-bold mb-2">65 zł</p>
+                                <button type="button" class="btn btn-primary btn-sm w-100">Do koszyka</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 produkt">
+                        <div class="card h-100">
+                            <img src="op18.png" class="card-img-top img-fluid" alt="Booster OP-18">
+                            <div class="card-body">
+                                <span class="badge bg-primary mb-2">Boostery</span>
+                                <span class="badge bg-success mb-2">Nowość</span>
+                                <h5 class="card-title h6">Booster One Piece OP-18</h5>
+                                <p class="card-text small text-secondary">12 losowych kart z nowego dodatku OP-18.</p>
+                                <p class="fw-bold mb-2">39,99 zł</p>
+                                <button type="button" class="btn btn-primary btn-sm w-100">Do koszyka</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-sm-4" id="koszyk-panel">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="h5 border-bottom pb-2 mb-3">Twój koszyk</h2>
+
+                        <div id="koszyk-lista" class="mb-3">
+                            <p class="text-muted text-center py-3 m-0">Koszyk jest pusty</p>
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-3">
+                            <label for="kod-input" class="form-label small">Kod rabatowy</label>
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="kod-input" class="form-control" placeholder="Wpisz kod rabatowy">
+                                <button type="button" id="kod-btn" class="btn btn-outline-secondary">Zastosuj</button>
+                            </div>
+                            <div id="kod-info" class="small mt-1"></div>
+                        </div>
+
+                        <hr>
+
+                        <p class="mb-1 small">Produkty: <strong id="wartosc-produktow">0 zł</strong></p>
+                        <p class="mb-1 small">Dostawa: <strong id="dostawa">0 zł</strong></p>
+                        <p class="fs-5 fw-bold mb-3">Suma: <span class="text-primary" id="suma">0 zł</span></p>
+                        <div id="darmowa-dostawa-info" class="alert alert-info py-2 small text-center mb-3">
+                            Do darmowej dostawy brakuje 200 zł
+                        </div>
+                        <button type="button" id="zamow-btn" class="btn btn-success w-100" disabled>Zamów</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="text-center text-secondary small">
+            <h6>Darkrai'D - Sklep TCG</h6>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
