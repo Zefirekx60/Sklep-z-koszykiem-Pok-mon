@@ -14,7 +14,6 @@ $(function(){
         }
     });
 
-
     let koszyk = [];
 
     function aktualizujLicznik(){
@@ -27,7 +26,7 @@ $(function(){
 
     function wyswietlKoszyk() {
         if(koszyk.length === 0){
-            $("#koszyk-lista").html('<p>Koszyk jest pusty</p>');
+            $("#koszyk-lista").html('<p class="text-center text-muted py-3 m-0">Koszyk jest pusty</p>');
             return;
         }
 
@@ -49,6 +48,13 @@ $(function(){
             `;
         }
         $("#koszyk-lista").html(html);
+    }
+
+    function aktualizujSume(){
+        let suma = 0;
+
+
+
     }
 
     $(".produkt .btn").on("click", function () {
@@ -73,6 +79,30 @@ $(function(){
                 ilosc: 1
             });
         }
+        aktualizujLicznik();
+        wyswietlKoszyk();
+    });
+
+    $("#koszyk-lista").on("click", ".plus-btn", function () {
+        let i = $(this).closest("[data-index]").data("index");
+        koszyk[i].ilosc++;
+        aktualizujLicznik();
+        wyswietlKoszyk();
+    });
+
+    $("#koszyk-lista").on("click", ".minus-btn", function () {
+        let i = $(this).closest("[data-index]").data("index");
+        koszyk[i].ilosc--;
+        if(koszyk[i].ilosc <= 0){
+            koszyk.splice(i, 1);
+        }
+        aktualizujLicznik();
+        wyswietlKoszyk();
+    });
+
+    $("#koszyk-lista").on("click", ".usun-btn", function () {
+        let i = $(this).closest("[data-index]").data("index");
+        koszyk.splice(i, 1);
         aktualizujLicznik();
         wyswietlKoszyk();
     });
