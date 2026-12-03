@@ -82,10 +82,43 @@ $(function(){
         $("#suma").text(sumaKoncowa.toFixed(2) + " zł");
         $("#dostawa").text(dostawa.toFixed(2) + " zł");
 
+        if(koszyk.length === 0){
+            $("#zamow-btn").prop("disabled", true);
+        }else{
+            $("#zamow-btn").prop("disabled", false);
+        }
+
     }
 
+    $("#zamow-btn").click(function(){
+        if(koszyk.length === 0){
+            return;
+        }
+
+        let podsumowanie = "Podsumowanie zamówienia: \n";
+        for(let i = 0; i < koszyk.length; i++){
+            let item = koszyk[i];
+            let wartosc = (item.cena * item.ilosc).toFixed(2);
+            podsumowanie += item.nazwa + " (" + item.ilosc +" szt.) - " + wartosc+ " zł. ";
+        }
+
+        podsumowanie += " \nWartość produktów: " + $("#wartosc-produktow").text();
+        podsumowanie += " \nDostawa: " + $("#dostawa").text();
+        podsumowanie += "\nSuma do zapłaty: "+ $("#suma").text();
+
+        alert(podsumowanie);
+
+        koszyk = [];
+        rabat = 0;
+        $("#kod-input").val("");
+        $("#kod-info").text("");
+
+        aktualizujLicznik();
+        wyswietlKoszyk();
+    });
+
     $("#kod-btn").click(function(){
-        
+
         let kod = $("#kod-input").val().trim();
 
         if(kod === ""){
