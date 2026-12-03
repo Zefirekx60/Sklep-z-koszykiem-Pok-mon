@@ -27,6 +27,7 @@ $(function(){
     function wyswietlKoszyk() {
         if(koszyk.length === 0){
             $("#koszyk-lista").html('<p class="text-center text-muted py-3 m-0">Koszyk jest pusty</p>');
+            aktualizujSume();
             return;
         }
 
@@ -48,13 +49,20 @@ $(function(){
             `;
         }
         $("#koszyk-lista").html(html);
+        aktualizujSume();
     }
 
     function aktualizujSume(){
         let suma = 0;
+        let dostawa = 0;
 
+        $.each(koszyk, function(i, item){
+            suma += item.cena * item.ilosc;
+        });
 
-
+        $("#wartosc-produktow").text(suma.toFixed(2) + " zł");
+        $("#suma").text(suma.toFixed(2) + " zł");
+        
     }
 
     $(".produkt .btn").on("click", function () {
