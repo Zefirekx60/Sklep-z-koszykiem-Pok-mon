@@ -15,6 +15,7 @@ $(function(){
     });
 
     let koszyk = [];
+    let rabat = 0;
 
     function aktualizujLicznik(){
         let licznik = 0;
@@ -60,25 +61,45 @@ $(function(){
             sumaProduktow += item.cena * item.ilosc;
         });
 
+        let znizka = sumaProduktow * rabat;
+        let poRabacie = sumaProduktow - znizka;
+
         let dostawa = 0;
-        if(sumaProduktow === 0){
+        if(poRabacie === 0){
             dostawa = 0;
             $("#darmowa-dostawa-info").text("Do darmowej dostawy brakuje 200.00 zł");
-        }else if(sumaProduktow >= 200){
+        }else if(poRabacie >= 200){
             dostawa = 0;
             $("#darmowa-dostawa-info").text("Masz darmową dostawę!");
         }else{
             dostawa = 15;
-            let brakuje = 200 - sumaProduktow;
+            let brakuje = 200 - poRabacie;
             $("#darmowa-dostawa-info").text("Do darmowej dostawy brakuje " + brakuje.toFixed(2) + " zł");
         }
-        let sumaKoncowa = sumaProduktow + dostawa;
+        let sumaKoncowa = poRabacie + dostawa;
 
         $("#wartosc-produktow").text(sumaProduktow.toFixed(2) + " zł");
         $("#suma").text(sumaKoncowa.toFixed(2) + " zł");
         $("#dostawa").text(dostawa.toFixed(2) + " zł");
-        
+
     }
+
+    $("#kod-btn").click(function(){
+        
+        let kod = $("#kod-input").val().trim();
+
+        if(kod === ""){
+            rabat = 0;
+            $("#kod-info").text("Wpisz kod rabatowy!").css("color", "red");
+        }else if(kod === "DeltaReign26"){
+            rabat = 0.10;
+            $("#kod-info").text("Zastosowano kod 'DeltaReign26' (10% zniżki)!").css("color", "green");
+        }else{
+            rabat = 0;
+            $("#kod-info").text("Nie ma takiego kodu rabatowego, spróbuj ponownie!").css("color", "red");
+        }
+        aktualizujSume();
+    });
 
     $(".produkt .btn").on("click", function () {
         let karta = $(this).closest(".produkt");
@@ -130,8 +151,8 @@ $(function(){
         wyswietlKoszyk();
     });
 
+
+
     
-
-
 
 });

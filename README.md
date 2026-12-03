@@ -15,4 +15,3 @@
 # Przycisk Zamów aktywny tylko, gdy koszyk nie jest pusty; po kliknięciu wyświetla podsumowanie i czyści koszyk.
 
 # Minimalna liczba commitów: 10 (start projektu + 9 wymagań)
-
