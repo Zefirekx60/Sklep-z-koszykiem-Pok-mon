@@ -34,6 +34,10 @@ $(function(){
 
         let html = "";
         for(let i = 0; i < koszyk.length; i++){
+            if(koszyk[i].kategoria === "eventy" && koszyk[i].ilosc > 1){
+                koszyk[i].ilosc = 1;
+            }//Aby na eventy móc się zapisać tylko raz:)
+
             let item = koszyk[i];
             let wartosc = (item.cena * item.ilosc).toFixed(2);
 
@@ -138,6 +142,7 @@ $(function(){
         let karta = $(this).closest(".produkt");
         let nazwa = karta.data("nazwa");
         let cena = parseFloat(karta.data("cena"));
+        let kategoria = karta.data("kategoria");
 
         let istniejacy = null;
         for(let i = 0; i < koszyk.length; i++){
@@ -153,6 +158,7 @@ $(function(){
             koszyk.push({
                 nazwa: nazwa,
                 cena: cena,
+                kategoria: kategoria,
                 ilosc: 1
             });
         }
@@ -183,9 +189,5 @@ $(function(){
         aktualizujLicznik();
         wyswietlKoszyk();
     });
-
-
-
-    
 
 });
