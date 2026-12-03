@@ -53,15 +53,30 @@ $(function(){
     }
 
     function aktualizujSume(){
-        let suma = 0;
-        let dostawa = 0;
+
+        let sumaProduktow = 0;
 
         $.each(koszyk, function(i, item){
-            suma += item.cena * item.ilosc;
+            sumaProduktow += item.cena * item.ilosc;
         });
 
-        $("#wartosc-produktow").text(suma.toFixed(2) + " zł");
-        $("#suma").text(suma.toFixed(2) + " zł");
+        let dostawa = 0;
+        if(sumaProduktow === 0){
+            dostawa = 0;
+            $("#darmowa-dostawa-info").text("Do darmowej dostawy brakuje 200.00 zł");
+        }else if(sumaProduktow >= 200){
+            dostawa = 0;
+            $("#darmowa-dostawa-info").text("Masz darmową dostawę!");
+        }else{
+            dostawa = 15;
+            let brakuje = 200 - sumaProduktow;
+            $("#darmowa-dostawa-info").text("Do darmowej dostawy brakuje " + brakuje.toFixed(2) + " zł");
+        }
+        let sumaKoncowa = sumaProduktow + dostawa;
+
+        $("#wartosc-produktow").text(sumaProduktow.toFixed(2) + " zł");
+        $("#suma").text(sumaKoncowa.toFixed(2) + " zł");
+        $("#dostawa").text(dostawa.toFixed(2) + " zł");
         
     }
 
@@ -114,6 +129,8 @@ $(function(){
         aktualizujLicznik();
         wyswietlKoszyk();
     });
+
+    
 
 
 
